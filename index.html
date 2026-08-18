@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="聯邦銀行 Enterprise COBOL v6.3 升級至 v6.5 評估報告：平台先決條件、衝擊分析與開發效益">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>UB Enterprise COBOL v6.3 → v6.5｜升級評估</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark"></span><span>IBM / UB <b>COBOL UPGRADE ASSESSMENT</b></span></a>
+    <div class="topbar-actions">
+      <span class="version">CURRENT v6.3 · TARGET v6.5</span>
+      <button class="icon-button" id="expand-toggle" type="button" aria-pressed="false"><span>＋</span><span class="button-label">展開技術項目</span></button>
+      <button class="icon-button" id="focus-toggle" type="button" aria-pressed="false"><span>▣</span><span class="button-label">簡報模式</span></button>
+      <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">目錄</button>
+    </div>
+    <div class="reading-progress"><span id="reading-progress-bar"></span></div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar" aria-label="評估章節導覽">
+      <div class="sidebar-intro"><span class="sidebar-kicker">DECISION ROUTE</span><strong>從版本差異到升級決策</strong><p>依序檢視升級條件、技術影響與開發效益，作為聯邦銀行評估是否升級的依據。</p></div>
+      <nav>
+        <p class="nav-label">決策摘要</p>
+        <a class="nav-link active" href="#overview"><span>00</span>評估主張</a>
+        <a class="nav-link" href="#impact"><span>01</span>衝擊與前提</a>
+        <a class="nav-link" href="#developer-value"><span>02</span>開發者價值</a>
+        <p class="nav-label">開發者視角</p>
+        <a class="nav-link nav-link--key" href="#compiler-options"><span>03</span>Compiler Options</a>
+        <a class="nav-link nav-link--key" href="#option-strategy"><span>04</span>關鍵設定策略</a>
+        <a class="nav-link nav-link--key" href="#new-features"><span>05</span>v6.5 新功能</a>
+        <p class="nav-label">落地方式</p>
+        <a class="nav-link" href="#execution"><span>06</span>工作與驗證</a>
+        <a class="nav-link" href="#decision"><span>07</span>決策檢核</a>
+        <a class="nav-link" href="#references"><span>08</span>IBM 官方文件</a>
+      </nav>
+      <div class="sidebar-footer"><span>CONTENT SOURCE</span><a href="../UB_COBOL_V63_to_V65_簡報內容整理.md">開啟完整 Markdown ↗</a></div>
+    </aside>
+
+    <main id="main-content">
+      <section class="hero content-section" id="overview" data-section="overview">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>CLIENT ASSESSMENT</span> ENTERPRISE COBOL · z/OS</p>
+          <h1>從 v6.3 升級至 v6.5，<br><em>應先確認五項關鍵條件。</em></h1>
+          <p class="hero-lead">聯邦銀行目前使用 Enterprise COBOL v6.3。本評估將說明升級前需要確認的環境與技術條件、可能投入的工作，以及 v6.5 可為開發與維運團隊帶來的實際效益。</p>
+          <div class="hero-actions"><a class="primary-action" href="#impact">了解升級條件 <span>↓</span></a><a class="secondary-action" href="#option-strategy">查看關鍵設定策略</a></div>
+        </div>
+        <div class="upgrade-console" aria-label="由 v6.3 通過五個評估關卡前往 v6.5">
+          <div class="console-head"><span>UB / UPGRADE PATH</span><span>ASSESSMENT IN PROGRESS</span></div>
+          <div class="version-rail">
+            <div class="version-node version-node--current"><small>CURRENT</small><strong>v6.3</strong><span>現行正式版本</span></div>
+            <div class="rail-line"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="version-node version-node--target"><small>TARGET</small><strong>v6.5</strong><span>評估中</span></div>
+          </div>
+          <ol class="console-gates">
+            <li><b>01</b><span>平台</span><em>z/OS / LE / Java</em></li>
+            <li><b>02</b><span>建置</span><em>PROC / REGION / SYSUT</em></li>
+            <li><b>03</b><span>程式碼</span><em>Options / Reserved Words</em></li>
+            <li><b>04</b><span>執行環境</span><em>Runtime / AMODE</em></li>
+            <li><b>05</b><span>驗證</span><em>Online / Batch / Fallback</em></li>
+          </ol>
+          <p class="console-status"><span>RECOMMENDATION</span> 建議先完成環境盤點與代表性驗證，再依結果決定是否進入升級實施。</p>
+        </div>
+        <div class="hero-metrics"><div><strong>5</strong><span>項升級關卡</span></div><div><strong>11</strong><span>項 Option 評估</span></div><div><strong>12+</strong><span>項功能與差異</span></div><div><strong>2</strong><span>個評估視角</span></div></div>
+      </section>
+
+      <section class="content-section thesis">
+        <div class="section-heading"><p class="section-index">ASSESSMENT POSITION</p><h2>初步評估：升級衝擊可管理，仍需完成必要準備</h2></div>
+        <div class="thesis-grid">
+          <article><span>01</span><h3>v6.3 已具備 V6 世代的環境基礎</h3><p>聯邦銀行目前已使用 v6.3，PDSE、編譯資源及 OS/VS COBOL 等 V6 基礎條件應已納入現行環境。本次評估可聚焦於現況確認與 v6.5 的增量差異，不需重新建立整體環境基礎。</p></article>
+          <article><span>02</span><h3>主要影響集中在平台、設定與少數程式行為</h3><p>評估重點包括 z/OS 支援版本、Compiler／Runtime Option、保留字衝突，以及特定資料處理行為。這些項目可透過環境盤點、Source Scan 與代表性測試提前掌握。</p></article>
+          <article><span>03</span><h3>新功能可依業務需求分階段採用</h3><p>Java 互通、AMODE 64、UTF-8／JSON、User-defined Functions 與 ABO 整合並非升級的必要條件。聯邦銀行可依實際應用情境、效益與投入成本，另行安排導入優先順序。</p></article>
+        </div>
+        <div class="decision-statement"><span>PRELIMINARY CONCLUSION</span><p>初步判斷，主要工作將集中在環境盤點、編譯設定比對、代表性程式重新編譯與回歸測試。待程式數量、PROC 配置、介面範圍及測試策略確認後，即可進一步估算工作量與時程。</p></div>
+      </section>
+
+      <section class="content-section impact-section" id="impact" data-section="impact">
+        <div class="section-heading split-heading"><div><p class="section-index">01 · IMPACT & PREREQUISITES</p><h2>升級前需要確認的五項條件</h2></div><p>各項內容分別說明必要條件、可能影響，以及評估時需要準備的環境資訊與驗證結果。</p></div>
+        <div class="gate-tabs" role="tablist" aria-label="升級評估關卡">
+          <button class="gate-tab active" role="tab" aria-selected="true" aria-controls="gate-panel" data-gate="platform"><span>01</span>平台</button>
+          <button class="gate-tab" role="tab" aria-selected="false" aria-controls="gate-panel" data-gate="build"><span>02</span>建置</button>
+          <button class="gate-tab" role="tab" aria-selected="false" aria-controls="gate-panel" data-gate="source"><span>03</span>程式</button>
+          <button class="gate-tab" role="tab" aria-selected="false" aria-controls="gate-panel" data-gate="runtime"><span>04</span>執行</button>
+          <button class="gate-tab" role="tab" aria-selected="false" aria-controls="gate-panel" data-gate="evidence"><span>05</span>證據</button>
+        </div>
+        <div class="gate-panel" id="gate-panel" role="tabpanel" tabindex="0">
+          <div class="gate-panel-main"><p class="gate-kicker" id="gate-kicker"></p><h3 id="gate-title"></h3><p id="gate-summary"></p></div>
+          <div class="gate-panel-grid"><div><span>必要前提</span><ul id="gate-prerequisites"></ul></div><div><span>可能衝擊</span><ul id="gate-impact"></ul></div><div><span>所需證據</span><ul id="gate-evidence"></ul></div></div>
+        </div>
+        <div class="impact-matrix-wrap">
+          <table class="impact-matrix">
+            <caption>v6.3 → v6.5 升級衝擊初步評估矩陣</caption>
+            <thead><tr><th>評估面向</th><th>初步判讀</th><th>建議行動</th><th>狀態</th></tr></thead>
+            <tbody>
+              <tr><td>Library Naming</td><td>預期影響較低</td><td>確認 HLQ 設定、APF 授權、LINKLIST／LPA 清單及 PROC 實際路徑</td><td><span class="status status--verify">待確認</span></td></tr>
+              <tr><td>Compiler Resources</td><td>可沿用既有 V6 基礎</td><td>比對現行 REGION、SYSUT1–15、SYSMDECK 配置與編譯資源基準</td><td><span class="status status--verify">待確認</span></td></tr>
+              <tr><td>Source Compatibility</td><td>影響視程式使用情況而定</td><td>執行保留字掃描、Invalid Numeric Data 檢查及 VSAM File Status 程式盤點</td><td><span class="status status--action">需執行</span></td></tr>
+              <tr><td>Platform Prerequisites</td><td>可能影響升級可行性</td><td>確認 z/OS 版本、LE APAR／PTF、Java／Semeru 版本及 DR 環境</td><td><span class="status status--gate">優先確認</span></td></tr>
+              <tr><td>Regression Testing</td><td>升級前必要驗證</td><td>涵蓋 Online 交易、Batch 作業、系統介面、效能比較及 Fallback 演練</td><td><span class="status status--action">需執行</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section developer-value" id="developer-value" data-section="developer-value">
+        <div class="section-heading split-heading"><div><p class="section-index">02 · DEVELOPER OUTCOME</p><h2>v6.5 對開發工作的主要改善</h2></div><p>新版工具與語言能力有助於在編譯、建置及測試階段提早發現問題，也提供更清楚的整合與維運資訊。</p></div>
+        <div class="value-flow">
+          <article><span>WRITE</span><strong>更清楚地表達與重用業務邏輯</strong><p>User-defined Functions、PERFORM UNTIL EXIT，以及 UTF-8／JSON 支援，可減少重複段落與額外的資料轉換程式。</p></article><i>→</i>
+          <article><span>COMPILE</span><strong>在編譯階段提早發現問題</strong><p>RULES 子選項、保留字掃描與較明確的 Compiler Message，可在進入測試前先識別部分結構與相容性問題。</p></article><i>→</i>
+          <article><span>INTEGRATE</span><strong>讓既有 COBOL 更容易銜接新服務</strong><p>Java Stub 產生與 AMODE 31／64 動態呼叫，讓既有 COBOL 邏輯可逐步提供給 Java 或 64-bit 元件使用。</p></article><i>→</i>
+          <article><span>OPERATE</span><strong>掌握實際載入的程式版本</strong><p>IGZPROUT 動態呼叫報告提供程式版本與編譯資訊，協助維運團隊確認實際 Call Chain 並追查異常。</p></article>
+        </div>
+        <div class="developer-quote"><blockquote>對聯邦銀行而言，v6.5 的價值在於提供更完整的開發、整合與診斷能力；各項功能可依應用需求分階段導入，不需要與版本升級同時全面採用。</blockquote></div>
+      </section>
+
+      <section class="content-section topic-section" id="compiler-options" data-section="compiler-options">
+        <div class="section-heading split-heading"><div><p class="section-index">03 · COMPILER OPTIONS</p><h2>Compiler Option 的版本差異與評估重點</h2></div><p>以下 11 項分別說明 v6.3 現況、v6.5 差異及對開發工作的影響。標籤代表評估優先順序，不表示聯邦銀行目前已採用該設定。</p></div>
+        <div class="comparison-guide">
+          <span>HOW TO READ</span>
+          <p><b>v6.3 現況</b><i>→</i><b>v6.5 差異</b><i>→</i><b>聯邦銀行的評估重點</b></p>
+          <small>Enterprise COBOL 採 Continuous Delivery。同為 v6.3，不同 Service PTF 水準可能具備不同功能，因此評估時需一併確認目前的維護等級。</small>
+        </div>
+        <div class="topic-toolbar"><span>11 ITEMS · SOURCE SECTION 5</span><button class="text-button" type="button" data-expand-group="compiler">展開所有項目</button></div>
+        <div class="topic-list" id="compiler-list" data-topic-group="compiler"></div>
+        <noscript><p class="noscript">請啟用 JavaScript 以顯示 Compiler Option 詳細內容。</p></noscript>
+        <aside class="official-audit" aria-labelledby="official-audit-title">
+          <div><p class="section-index">IBM OFFICIAL CHECK</p><h3 id="official-audit-title">依 IBM 官方文件確認的五項重點</h3></div>
+          <dl>
+            <div><dt>01 · 先確認 v6.3 的 Service PTF 水準</dt><dd>INVDATA、SOURCE(HEX)、CONDCOMP 等能力可能已透過 v6.3 Service PTF 提供；CURRENCY 與 VSAMOPENFS 則在更早版本已存在。</dd></div>
+            <div><dt>02 · ARCH／TUNE 包含不再支援的設定值</dt><dd>v6.5 不接受 ARCH(10)；TUNE(8)、TUNE(9) 已於 v6.4 移除，TUNE(10) 於 v6.5 移除。評估時應掃描既有 Compile PROC。</dd></div>
+            <div><dt>03 · 保留字衝突以 FUNCTION-ID／PROTOTYPE 為主</dt><dd>TYPE 在 v6.3 已是 Reserved，TYPEDEF 在兩版預設字表均列為 Potential Reserved。由 v6.3 升至目前 v6.5，新增的直接名稱衝突重點為 FUNCTION-ID 與 PROTOTYPE。</dd></div>
+            <div><dt>04 · SMARTBIN 會影響建置資源</dt><dd>v6.5 在 LP(32) 下預設 SMARTBIN(NONAMES)。它不增加執行時載入記憶體，但會增加編譯時間及 Load Module 的磁碟空間需求。</dd></div>
+            <div><dt>05 · CURRENCY 的參數僅代表單一字元</dt><dd><code>CURRENCY(literal)</code> 只能指定代表單一字元的 Literal；如需處理多種貨幣，應使用 SPECIAL-NAMES 的 CURRENCY SIGN 與 WITH PICTURE SYMBOL。此行為在 v6.3 與 v6.5 相同。</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="content-section strategy-section" id="option-strategy" data-section="option-strategy">
+        <div class="section-heading split-heading"><div><p class="section-index">04 · KEY OPTION STRATEGY</p><h2>ARCH、TUNE 與 SMARTBIN 的升級決策</h2></div><p>三項設定分別管理執行相容性、主要環境效能與 ABO 後續最佳化。評估時應分開決策，並將結果明確寫入標準 Compile PROC。</p></div>
+
+        <div class="strategy-thesis">
+          <div class="strategy-thesis__lead"><p class="section-index">DECISION LOGIC</p><h3>先固定相容性，再評估效能與後續最佳化</h3><p>v6.3 的舊設定值不能直接沿用到 v6.5。建議先完成所有執行環境的硬體盤點，再分別決定 ARCH、TUNE 與 SMARTBIN，避免一次引入多個難以區分的變因。</p></div>
+          <dl class="strategy-axes">
+            <div><dt>ARCH</dt><dd><b>決定最低執行硬體</b><span>以正式、DR 及其他可能執行程式的環境中，最低的硬體層級為準。</span></dd></div>
+            <div><dt>TUNE</dt><dd><b>決定主要效能調校目標</b><span>在 ARCH 允許的指令範圍內，針對程式最常執行的硬體進行最佳化。</span></dd></div>
+            <div><dt>SMARTBIN</dt><dd><b>決定是否保留 ABO Metadata</b><span>評估重點是 ABO 規劃、編譯時間與 Load Library 空間，不是數值運算行為。</span></dd></div>
+          </dl>
+        </div>
+
+        <article class="strategy-decision strategy-decision--arch">
+          <header class="strategy-decision__header"><div><span>DECISION 01 · EXECUTION COMPATIBILITY</span><h3>以最舊的執行環境決定 ARCH，以主要正式環境決定 TUNE</h3></div><p>ARCH 與 TUNE 可以不同：ARCH 管理「能否執行」，TUNE 管理「主要在哪一代硬體上表現較好」。</p></header>
+
+          <div class="arch-tune-rule">
+            <section><span class="rule-label">ARCH · COMPATIBILITY FLOOR</span><strong>選擇所有執行環境中的最低硬體層級</strong><p>程式若在低於 ARCH 的硬體上執行，可能因不支援的指令而發生 Abend。因此，DR、備援 LPAR 與 z/VM Guest 都需納入盤點。</p></section>
+            <i aria-hidden="true">＋</i>
+            <section><span class="rule-label">TUNE · PERFORMANCE TARGET</span><strong>選擇程式最常執行的硬體層級</strong><p>TUNE 只影響指令選擇與排程，不改變最低執行硬體；其設定值需大於或等於 ARCH。</p></section>
+          </div>
+
+          <div class="version-shift"><span>v6.3 → v6.5</span><p><b>v6.3 預設 ARCH(8)；v6.5 預設 ARCH(11)，且不再接受 ARCH(10)。</b> TUNE(8)／(9) 已於 v6.4 移除，TUNE(10) 於 v6.5 移除。v6.5 若未指定 ARCH，ARCH 與 TUNE 均預設為 11；若指定 ARCH 而未指定 TUNE，TUNE 會跟隨 ARCH。升級時不宜直接複製舊 PROC，也不建議只依賴新版預設值。</p></div>
+
+          <div class="hardware-matrix-wrap">
+            <table class="hardware-matrix">
+              <caption>v6.5 ARCH／TUNE 層級與 IBM Z 硬體對照</caption>
+              <thead><tr><th>設定層級</th><th>對應硬體</th><th>規劃用途</th></tr></thead>
+              <tbody>
+                <tr><td>11</td><td>IBM z13 / z13s</td><td>v6.5 最低支援層級，也是未指定 ARCH 時的預設值</td></tr>
+                <tr><td>12</td><td>IBM z14 / z14 ZR1</td><td>適用於所有必要環境均至少為 z14 的情境</td></tr>
+                <tr><td>13</td><td>IBM z15 / z15 T02</td><td>正式與 DR 均至少為 z15 時，可作為 ARCH 候選值</td></tr>
+                <tr><td>14</td><td>IBM z16 / z16 A02</td><td>可作為主要在 z16 執行之程式的 TUNE 候選值</td></tr>
+                <tr><td>15</td><td>IBM z17</td><td>適用於已完成 z17 環境與回歸驗證的工作負載</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ol class="decision-sequence">
+            <li><span>01</span><div><b>建立硬體矩陣</b><p>列出開發、測試、正式、DR 及其他可能執行程式的環境與處理器層級。</p></div></li>
+            <li><span>02</span><div><b>決定 ARCH</b><p>以矩陣中的最低硬體層級為上限；若仍低於 z13，需先處理硬體或執行範圍。</p></div></li>
+            <li><span>03</span><div><b>決定 TUNE</b><p>以主要正式環境為調校目標，並確認設定值不低於 ARCH。</p></div></li>
+            <li><span>04</span><div><b>集中管理與驗證</b><p>將設定納入 CBLOPTxx、SYSOPTF 或標準 Compile PROC，再以代表性 Batch 比較 CPU 與 Elapsed Time。</p></div></li>
+          </ol>
+
+          <aside class="scenario-callout"><span>EXAMPLE</span><div><b>正式環境為 z16、DR 為 z15</b><p>可評估 <code>ARCH(13),TUNE(14)</code>：程式可在 z15 DR 執行，並針對主要的 z16 正式環境調校。實際設定仍應以聯邦銀行完整硬體矩陣與測試結果為準。</p></div></aside>
+        </article>
+
+        <article class="strategy-decision strategy-decision--smartbin">
+          <header class="strategy-decision__header"><div><span>DECISION 02 · ABO READINESS</span><h3>SMARTBIN 的決策重點是 ABO 與建置資源</h3></div><p>SMARTBIN 會把 ABO 所需的額外 Binary Metadata 寫入 Module 的 NOLOAD Segment，不會改變 COBOL 算術結果，也不會增加程式執行時載入的記憶體。</p></header>
+
+          <div class="smartbin-facts">
+            <div><span>LP(32) DEFAULT</span><strong>SMARTBIN(NONAMES)</strong><p>預設產生 ABO 2.2 以上可使用的 Metadata。</p></div>
+            <div><span>DISK FOOTPRINT</span><strong>約 2–3 倍</strong><p>Module 的磁碟大小可能增加，Load Library 容量需納入估算。</p></div>
+            <div><span>RUNTIME MEMORY</span><strong>不增加</strong><p>Metadata 位於 NOLOAD Segment，執行時不會載入記憶體。</p></div>
+          </div>
+
+          <div class="smartbin-options">
+            <section><span>保留預設</span><h4>SMARTBIN(NONAMES)</h4><p>適合已使用 ABO，或希望保留未來 ABO 最佳化彈性的環境。Metadata 不含使用者 Symbol Name。</p><b>評估重點：ABO 路線尚未排除時，可優先採用。</b></section>
+            <section><span>明確停用</span><h4>NOSMARTBIN</h4><p>適合已確認不使用 ABO，且編譯時間或 Load Library 空間較為受限的環境。</p><b>評估重點：未來若改採 ABO，需重新編譯並重新驗證 Module。</b></section>
+            <section><span>增加名稱資訊</span><h4>SMARTBIN(NAMES)</h4><p>加入使用者 Symbol Name，可改善 watsonx Code Assistant for Z Code Optimization Advice 的分析輸出；需搭配 ABO 2.3 以上。</p><b>評估重點：只有需要名稱資訊時才採用。</b></section>
+          </div>
+
+          <div class="resource-note"><span>BUILD CAPACITY</span><p>SMARTBIN 僅支援 LP(32)，LP(64) 程式不適用。IBM 在 z15 以上環境的測試顯示：啟用 zEDC 時，編譯時間在 OPT(0) 最多增加 21%，在 OPT(1)／OPT(2) 約增加 2–3%；未啟用 zEDC 時，分別最多增加 33% 與 10%。實際結果會依程式與環境而異，建議在 PoC 中同步量測 Compile CPU、Elapsed Time、Module 大小與 Load Library 成長率。</p></div>
+        </article>
+
+        <div class="upgrade-plan">
+          <div class="upgrade-plan__heading"><p class="section-index">ROLLOUT BLUEPRINT</p><h3>將編譯器升級與新功能採用分成兩條路徑</h3><p>第一條路徑先完成 v6.5 相容性與營運驗證；第二條路徑再依效益導入 TUNE 最佳化、ABO、Java 互通或其他新功能。</p></div>
+          <ol class="upgrade-stages">
+            <li><span>PHASE 01</span><b>現況盤點</b><p>確認平台與硬體矩陣、現行 PROC／Option、程式規模、Load Library 容量及 ABO 規劃。</p><i>產出：Current-state Baseline</i></li>
+            <li><span>PHASE 02</span><b>基準設定與 PoC</b><p>明確決定 ARCH、TUNE、SMARTBIN，並以 Online／Batch 代表性程式試編譯與測試。</p><i>產出：Option Decision Record</i></li>
+            <li><span>PHASE 03</span><b>分批導入</b><p>依業務重要性與呼叫關係分批重新編譯，執行功能、效能及 Fallback 驗證。</p><i>產出：Production Readiness Evidence</i></li>
+            <li><span>PHASE 04</span><b>後續最佳化</b><p>系統穩定後，再評估提高 TUNE／ARCH、使用 ABO，以及導入其他 v6.5 能力。</p><i>產出：Optimization Roadmap</i></li>
+          </ol>
+          <div class="scope-guardrail">
+            <section><span>本次升級應完成</span><p>平台先決條件、Compiler Option 決策、Source Scan、重新編譯、回歸測試、效能基線與 Fallback 演練。</p></section>
+            <section><span>可另案規劃</span><p>ABO 實際最佳化、Java 互通、AMODE 64、User-defined Functions，以及大規模 UTF-8／JSON 改造。</p></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section topic-section feature-section" id="new-features" data-section="new-features">
+        <div class="section-heading split-heading"><div><p class="section-index">05 · ENTERPRISE COBOL v6.5</p><h2>新功能對開發工作的實際效益</h2></div><p>以下 12 項涵蓋語言能力、系統整合、Runtime 診斷、工具鏈與平台條件。各項功能可依聯邦銀行的應用需求分別評估。</p></div>
+        <div class="release-context">
+          <div class="release-context__lead"><p class="section-index">VERSION POSITIONING</p><h3>區分 v6.5 可用功能與 v6.5 新增功能</h3><p>本章 12 個主題包含部分於 v6.4 引入、並由 v6.5 延續的能力。依 IBM 官方變更文件，右列項目是評估時另需納入的 v6.5 GA 差異。</p></div>
+          <ol class="release-delta-list">
+            <li><b>User-defined Types</b><span>以 TYPEDEF 定義可重用資料結構，再以 TYPE 建立 Instance。</span></li>
+            <li><b>Qualification</b><span>Index Name 可限定名稱，並新增由高至低的 <code>::</code> Qualification。</span></li>
+            <li><b>VSAMDB</b><span>COBOL 可使用檔案處理敘述讀寫、更新與刪除 VSAMDB 中的 JSON Document。</span></li>
+            <li><b>UTF-8 / JSON</b><span>ULENGTH 增加選用參數；JSON GENERATE 新增 <code>COUNT BYTES</code>。</span></li>
+            <li><b>OPTIONAL / OMITTED</b><span>BY REFERENCE 參數可標記 OPTIONAL，程式可用 OMITTED Class Test 判斷是否傳入。</span></li>
+            <li><b>SMARTBIN</b><span>新增 NAMES／NONAMES，LP(32) 預設為 SMARTBIN(NONAMES)。</span></li>
+            <li><b>ARCH / TUNE</b><span>新增層級 15 並移除層級 10，預設提高至 11。</span></li>
+            <li><b>Java DLL Naming</b><span>cjbuild 輸出至 Dataset 時不再自動加上 LIB 前綴，相關 Link JCL 需同步確認。</span></li>
+          </ol>
+        </div>
+        <div class="topic-toolbar"><span>12 ITEMS · SOURCE SECTION 9</span><button class="text-button" type="button" data-expand-group="features">展開所有項目</button></div>
+        <div class="topic-list" id="feature-list" data-topic-group="features"></div>
+        <noscript><p class="noscript">請啟用 JavaScript 以顯示 v6.5 新功能詳細內容。</p></noscript>
+      </section>
+
+      <section class="content-section execution-section" id="execution" data-section="execution">
+        <div class="section-heading split-heading"><div><p class="section-index">06 · WORK & VERIFICATION</p><h2>先完成評估，再決定是否進入升級實施</h2></div><p>評估階段用於確認影響、工作量與效益；正式環境的升級與切換，則應在評估結果獲得核准後另行規劃。</p></div>
+        <div class="phase-switch">
+          <article class="phase phase--assessment"><span>PHASE A · CURRENT</span><h3>評估階段</h3><ol><li>蒐集平台版本、Compiler Option、PROC 配置與程式規模資料。</li><li>比對 v6.3 現況與 v6.5 目標條件的差異。</li><li>執行 Source Scan 與代表性試編譯。</li><li>估算工作量、風險等級、預期效益與適合的導入時程。</li></ol><p class="phase-exit"><b>DELIVERABLE</b> 升級評估報告，包含工作量估算、風險分級與建議方案</p></article>
+          <div class="phase-arrow"><span>GO / NO-GO</span>→</div>
+          <article class="phase phase--implementation"><span>PHASE B · UPON APPROVAL</span><h3>升級實施</h3><ol><li>建立 v6.5 隔離測試環境與新版 Compile PROC。</li><li>重新編譯代表性程式，並執行 Online／Batch 回歸測試。</li><li>比較升級前後的 CPU 時間、Elapsed Time 與 Runtime 行為。</li><li>完成正式環境切換、Fallback 演練、文件更新與人員訓練。</li></ol><p class="phase-exit"><b>DELIVERABLE</b> 正式上線準備度報告（Production Readiness Report）</p></article>
+        </div>
+        <div class="test-band">
+          <div><span>BUILD</span><b>PROC / Option / Listing</b><p>驗證編譯環境、Compiler Message 與產物的一致性，確認 Option 差異已完整比對。</p></div>
+          <div><span>SOURCE</span><b>Reserved Words / Invalid Data</b><p>識別會阻礙重新編譯或導致行為變更的程式，並評估修正優先順序。</p></div>
+          <div><span>FUNCTION</span><b>Online / Batch / Interfaces</b><p>涵蓋 VSAM、DB2、CICS、MQ 及外部語言介面的功能回歸驗證。</p></div>
+          <div><span>PERFORMANCE</span><b>CPU / Elapsed / Fallback</b><p>量化效能影響，並驗證緊急情況下回復至 v6.3 的可行性與所需時間。</p></div>
+        </div>
+      </section>
+
+      <section class="content-section decision-section" id="decision" data-section="decision">
+        <div class="section-heading"><p class="section-index">07 · DECISION CRITERIA</p><h2>升級決策的六項前提條件</h2></div>
+        <div class="decision-checklist">
+          <label><input type="checkbox"><span><b>平台與硬體條件確認</b>所有環境（開發、測試、正式、DR）的 z/OS、LE、Java／Semeru 與 IBM Z 硬體層級均已確認。</span></label>
+          <label><input type="checkbox"><span><b>完成關鍵設定決策</b>ARCH、TUNE、SMARTBIN、Compile PROC 與 Library 路徑的目標設定已逐項記錄並指定負責人。</span></label>
+          <label><input type="checkbox"><span><b>掌握受影響程式範圍</b>已完成保留字、Invalid Numeric Data、VSAM File Status 及介面程式掃描，並統計需處理的項目。</span></label>
+          <label><input type="checkbox"><span><b>測試範圍有明確負責人</b>Online 交易、Batch 作業、系統介面、效能比較與 Fallback 演練均已指定執行方與通過條件。</span></label>
+          <label><input type="checkbox"><span><b>確認新功能優先順序</b>已初步評估 Java 互通、AMODE 64、UTF-8／JSON、User-defined Functions 與 ABO 的適用情境及導入時程。</span></label>
+          <label><input type="checkbox"><span><b>備妥工作量估算資料</b>已盤點程式、Compiler PROC、Online 交易、Batch Job 與系統介面的數量。</span></label>
+        </div>
+        <div class="check-progress" aria-live="polite"><span id="check-progress-bar"></span><p id="check-progress-text">0 / 6 項決策前提已確認</p></div>
+        <div class="final-callout"><span>RECOMMENDED NEXT STEP</span><div><h3>建議先核准評估工作，再依結果決定升級計畫。</h3><p>第一階段可先完成環境盤點、Option 差異分析、Source Scan 與小規模試編譯，據此確認工作量、風險與預期效益。六項前提具備後，再規劃 v6.5 的正式導入。</p></div><a href="#option-strategy">檢視關鍵設定策略 ↑</a></div>
+      </section>
+
+      <section class="content-section references-section" id="references" data-section="references">
+        <div class="section-heading split-heading"><div><p class="section-index">08 · IBM OFFICIAL REFERENCES</p><h2>IBM 官方資料與說明文件</h2></div><p>以下連結用於核對版本差異、平台先決條件、Compiler Option 與語言規格。官方內容會隨 Continuous Delivery 更新，本頁最後核對日期為 2026-08-17。</p></div>
+        <div class="reference-list">
+          <a href="https://www.ibm.com/support/pages/enterprise-cobol-zos-documentation-library" target="_blank" rel="noopener"><span>DOC LIBRARY</span><strong>Enterprise COBOL for z/OS Documentation Library</strong><p>查找 v6.3、v6.4、v6.5 的 Migration Guide、Programming Guide、Language Reference、Messages and Codes 與 Program Directory 最新版。</p><i>開啟 IBM 文件庫 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=resources-cobol-upgrade-portal" target="_blank" rel="noopener"><span>UPGRADE</span><strong>IBM COBOL Upgrade Portal</strong><p>升級方法、Upgrade Advisor、Migration Guide、效能調校、案例與相關工具的入口。</p><i>開啟升級入口 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=whats-new-in-enterprise-cobol-zos-65" target="_blank" rel="noopener"><span>RELEASE</span><strong>What's new in Enterprise COBOL 6.5</strong><p>確認 v6.5 GA 與後續 PTF 持續交付的新功能；評估資料的時間基準應以此頁為準。</p><i>查看最新功能 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=compilers-changes-in-enterprise-cobol-zos-65" target="_blank" rel="noopener"><span>DELTA</span><strong>Changes in Enterprise COBOL 6.5</strong><p>快速核對 v6.5 的 User-defined Types、VSAMDB、SMARTBIN、ARCH／TUNE、OPTIONAL／OMITTED 與 Java DLL 命名差異。</p><i>查看 v6.5 差異 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=6-prerequisite-software-level-changes-enterprise-cobol" target="_blank" rel="noopener"><span>PREREQUISITE</span><strong>Prerequisite software level changes</strong><p>確認 z/OS、SMP/E、High Level Assembler、XML System Services、Java SDK／Semeru 等必要軟體層級。</p><i>核對平台先決條件 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=options-cobol-compiler" target="_blank" rel="noopener"><span>OPTIONS</span><strong>COBOL 6.5 Compiler Options</strong><p>查閱所有 Option 的正式語法、預設值、縮寫、衝突條件與效能注意事項。</p><i>查看 Option 索引 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=6-compiler-option-changes-in-enterprise-cobol" target="_blank" rel="noopener"><span>MIGRATION</span><strong>Compiler option changes in Enterprise COBOL 6</strong><p>追溯各 V6 版本何時新增、修改或移除 Option，是建立 v6.3 → v6.5 差異表的主要依據。</p><i>查看 Option 版本沿革 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.3.0?topic=wn-what-is-new-in-enterprise-cobol-zos-63-cobol-63-ptfs-installed" target="_blank" rel="noopener"><span>V6.3 SERVICE</span><strong>What's new in COBOL 6.3 with PTFs installed</strong><p>確認 INVDATA、RULES、SOURCE 與 CONDCOMP 等能力是否已由 v6.3 Service PTF 帶入，避免誤判為 v6.5 全新功能。</p><i>用途：建立聯邦銀行現況基準 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=ecco-smartbin" target="_blank" rel="noopener"><span>SMARTBIN</span><strong>SMARTBIN compiler option</strong><p>確認 LP(32) 預設值、NAMES／NONAMES、ABO 版本需求，以及編譯時間、磁碟空間與 Runtime 記憶體的影響。</p><i>用途：估算建置資源衝擊 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=6-arch" target="_blank" rel="noopener"><span>ARCH</span><strong>Architecture exploitation — ARCH</strong><p>說明 ARCH 如何決定最低執行硬體、v6.5 支援層級，以及不同 ARCH 層級的效能與相容性考量。</p><i>用途：決定跨正式與 DR 的相容性基線 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=options-tune" target="_blank" rel="noopener"><span>TUNE</span><strong>TUNE compiler option</strong><p>說明 TUNE 與 ARCH 的關係、硬體層級對照，以及如何針對主要執行環境選擇調校目標。</p><i>用途：制定主要環境的效能策略 ↗</i></a>
+          <a href="https://www.ibm.com/support/pages/apar/PH70878" target="_blank" rel="noopener"><span>APAR</span><strong>APAR PH70878 — RULES(LAXINDEX)</strong><p>追蹤 v6.5 透過 PTF 新增的 LAXINDEX／NOLAXINDEX 檢查，並確認聯邦銀行規劃採用的 Maintenance Level 是否包含此能力。</p><i>用途：確認 Continuous Delivery 差異 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.3.0?topic=appendixes-reserved-words" target="_blank" rel="noopener"><span>V6.3 WORDS</span><strong>COBOL v6.3 Reserved Words</strong><p>建立聯邦銀行現行版本的 Reserved、Standard-only 與 Potential Reserved Words 基準。</p><i>查看 v6.3 字表 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=appendixes-reserved-words" target="_blank" rel="noopener"><span>V6.5 WORDS</span><strong>COBOL v6.5 Reserved Words</strong><p>與 v6.3 字表逐項比較，確認重新編譯時可能造成 S-level 或 I-level 訊息的名稱。</p><i>查看 v6.5 字表 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=cec6-cobol-source-code-differences-in-enterprise-cobol-6" target="_blank" rel="noopener"><span>SOURCE DELTA</span><strong>COBOL source code differences in Enterprise COBOL 6</strong><p>確認 FUNCTION-ID 自 v6.4 起成為保留字，以及既有程式若把它當成資料名或段落名時的修正方式。</p><i>用途：追溯保留字變更時點 ↗</i></a>
+          <a href="https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=applications-using-function-prototypes" target="_blank" rel="noopener"><span>FUNCTIONS</span><strong>Using function prototypes</strong><p>說明 FUNCTION-ID 與 IS PROTOTYPE 的實際用途，包括參數相符性檢查、跨 Compilation Group 呼叫，以及 STATIC／DYNAMIC／DLL 介面。</p><i>用途：理解新增保留字的功能意義 ↗</i></a>
+        </div>
+        <p class="reference-note"><b>使用原則：</b>Migration Guide 用於規劃升級；Programming Guide 用於 Compiler Option 與建置方式；Language Reference 用於語法及保留字；Program Directory 與 PSP 用於安裝、APAR／PTF 及平台先決條件。正式 Go／No-Go 前應重新確認文件更新日期與聯邦銀行實際的 Maintenance Level。</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark"></span><strong>IBM / 聯邦銀行 · ENTERPRISE COBOL v6.5 UPGRADE ASSESSMENT</strong></div>
+    <p>本頁內容依審校後之技術文件整理而成，僅供評估參考。產品支援版本、APAR／PTF 號碼、Java／Semeru 版本要求與 ABO 授權條件，於正式決策前應以 IBM 最新官方文件（含 Enterprise COBOL for z/OS V6.5 Migration Guide，文件編號 GC27-8715-04）及聯邦銀行實際環境資訊為準。</p>
+    <nav><a href="#overview">回到頂端</a><a href="../UB_COBOL_V63_to_V65_簡報內容整理.md">閱讀完整技術文件</a></nav>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
